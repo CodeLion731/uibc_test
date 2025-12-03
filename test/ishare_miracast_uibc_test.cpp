@@ -81,7 +81,10 @@ public:
                     if (payload->abs_x == 0 && payload->abs_y == 0) {
                         SPDWARN("Generic mouse needs absolute coordinates; got 0,0");
                     }
-                    std::vector<ISharePoint> points = { {payload->abs_x, payload->abs_y} };
+                    ISharePoint point;
+                    point.set_x(payload->abs_x);
+                    point.set_y(payload->abs_y);
+                    std::vector<ISharePoint> points = { point };
                     ENUM_UIBC_TOUCH_EVENT_TYPE touch_event = ENUM_UIBC_TOUCH_EVENT_TYPE::MOVE;
                     if (payload->event_type == ENUM_UIBC_MOUSE_EVENT_TYPE::LEFT_DOWN) {
                         touch_event = ENUM_UIBC_TOUCH_EVENT_TYPE::DOWN;
