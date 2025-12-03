@@ -758,8 +758,8 @@ void IShareMiracastUibc::send_hid_multi_touch(uint16_t width, uint16_t height, u
         body[6 + 6 * i] = touch.touch_state;
         body[6 + 1 + 6 * i] = touch.touch_id;
 
-        uint16_t logic_x = static_cast<uint16_t>(LOGICAL_MAXIMUM * touch.point.x / width);
-        uint16_t logic_y = static_cast<uint16_t>(LOGICAL_MAXIMUM * touch.point.y / height);
+        uint16_t logic_x = static_cast<uint16_t>(LOGICAL_MAXIMUM * touch.point.get_x() / width);
+        uint16_t logic_y = static_cast<uint16_t>(LOGICAL_MAXIMUM * touch.point.get_y() / height);
 
         body[6 + 2 + 6 * i] = static_cast<uint8_t>(logic_x & 0xFF);
         body[6 + 3 + 6 * i] = static_cast<uint8_t>((logic_x >> 8) & 0xFF);
@@ -846,10 +846,10 @@ void IShareMiracastUibc::send_generic_touch(ENUM_UIBC_TOUCH_EVENT_TYPE event_typ
     for (int i = 0; i < number_of_pointers; ++i) {
         const auto& point = points[i];
         body[4 + 5 * i] = static_cast<uint8_t>(i);
-        body[4 + 1 + 5 * i] = static_cast<uint8_t>((point.x >> 8) & 0xFF);
-        body[4 + 2 + 5 * i] = static_cast<uint8_t>(point.x & 0xFF);
-        body[4 + 3 + 5 * i] = static_cast<uint8_t>((point.y >> 8) & 0xFF);
-        body[4 + 4 + 5 * i] = static_cast<uint8_t>(point.y & 0xFF);
+        body[4 + 1 + 5 * i] = static_cast<uint8_t>((point.get_x() >> 8) & 0xFF);
+        body[4 + 2 + 5 * i] = static_cast<uint8_t>(point.get_x() & 0xFF);
+        body[4 + 3 + 5 * i] = static_cast<uint8_t>((point.get_y() >> 8) & 0xFF);
+        body[4 + 4 + 5 * i] = static_cast<uint8_t>(point.get_y() & 0xFF);
     }
 
     SPDDEBUG("Send generic touch count {}", number_of_pointers);
@@ -920,10 +920,10 @@ void IShareMiracastUibc::send_generic_zoom(const ISharePoint& focus, int8_t inte
     body[1] = static_cast<uint8_t>((packet_len >> 8) & 0xFF);
     body[2] = static_cast<uint8_t>(packet_len & 0xFF);
 
-    body[3] = static_cast<uint8_t>((focus.x >> 8) & 0xFF);
-    body[4] = static_cast<uint8_t>(focus.x & 0xFF);
-    body[5] = static_cast<uint8_t>((focus.y >> 8) & 0xFF);
-    body[6] = static_cast<uint8_t>(focus.y & 0xFF);
+    body[3] = static_cast<uint8_t>((focus.get_x() >> 8) & 0xFF);
+    body[4] = static_cast<uint8_t>(focus.get_x() & 0xFF);
+    body[5] = static_cast<uint8_t>((focus.get_y() >> 8) & 0xFF);
+    body[6] = static_cast<uint8_t>(focus.get_y() & 0xFF);
     body[7] = static_cast<uint8_t>(integer_part);
     body[8] = static_cast<uint8_t>(fraction_part);
 

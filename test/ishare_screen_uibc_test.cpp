@@ -118,8 +118,8 @@ IShareUibcRequest::shared make_request_from_touch(const QTouchEvent& ev) {
         IShareTouchContact contact;
         contact.touch_id = static_cast<uint8_t>(tp.id());
         contact.touch_state = tp.state() == Qt::TouchPointReleased ? 0 : 1;
-        contact.point.x = static_cast<uint16_t>(tp.pos().x());
-        contact.point.y = static_cast<uint16_t>(tp.pos().y());
+        contact.point.set_x(static_cast<uint16_t>(tp.pos().x()));
+        contact.point.set_y(static_cast<uint16_t>(tp.pos().y()));
         contacts.push_back(contact);
     }
 
@@ -135,7 +135,16 @@ IShareUibcRequest::shared make_request_from_touch(const QTouchEvent& ev) {
 class QtWidgetUibcHarness {
 public:
     void simulate_touch(FakeInterfaceChannel& channel) {
-        std::vector<ISharePoint> points = { {100, 200}, {300, 400} };
+        std::vector<ISharePoint> points;
+        ISharePoint p1;
+        p1.set_x(100);
+        p1.set_y(200);
+        points.push_back(p1);
+
+        ISharePoint p2;
+        p2.set_x(300);
+        p2.set_y(400);
+        points.push_back(p2);
         auto req = IShareScreenUibc::make_touch_request(ENUM_UIBC_TOUCH_EVENT_TYPE::DOWN, points);
         channel.send_message(req);
     }

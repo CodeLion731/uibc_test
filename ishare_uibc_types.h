@@ -3,6 +3,7 @@
 
 #include "ishare_utils.h"
 #include <cstdint>
+#include <memory>
 #include <vector>
 
 namespace ISHARE_SDK {
@@ -66,6 +67,48 @@ enum class LIBISHARE_UTILS_EXPORT_API ENUM_UIBC_SCROLL_DIRECTION : uint8_t {
     VERTICAL = 0,
     HORIZONTAL = 1
 };
+
+/**
+ * @brief Simple point helper used by multiple UIBC payloads.
+ */
+// 点结构
+class LIBISHARE_UTILS_EXPORT_API ISharePoint {
+public:
+    using shared = std::shared_ptr<ISharePoint>;
+
+    ISharePoint();
+    virtual ~ISharePoint();
+
+    void set_x(std::int32_t x);
+    std::int32_t get_x() const;
+
+    void set_y(std::int32_t y);
+    std::int32_t get_y() const;
+
+protected:
+    std::int32_t _x;
+    std::int32_t _y;
+};
+
+inline ISharePoint::ISharePoint() : _x(0), _y(0) {}
+
+inline ISharePoint::~ISharePoint() = default;
+
+inline void ISharePoint::set_x(std::int32_t x) {
+    _x = x;
+}
+
+inline std::int32_t ISharePoint::get_x() const {
+    return _x;
+}
+
+inline void ISharePoint::set_y(std::int32_t y) {
+    _y = y;
+}
+
+inline std::int32_t ISharePoint::get_y() const {
+    return _y;
+}
 
 // Optional keypad-specific key codes (Qt::KeypadModifier aware) shared across layers.
 LIBISHARE_UTILS_EXPORT_API constexpr uint16_t UIBC_KP_DIVIDE = 0x0140;

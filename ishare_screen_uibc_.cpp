@@ -95,7 +95,7 @@ std::string points_to_string(const std::vector<ISharePoint>& points) {
         if (i > 0) {
             oss << "|";
         }
-        oss << points[i].x << "," << points[i].y;
+        oss << points[i].get_x() << "," << points[i].get_y();
     }
     return oss.str();
 }
@@ -109,7 +109,7 @@ std::string contacts_to_string(const std::vector<IShareTouchContact>& contacts) 
         const auto& contact = contacts[i];
         oss << static_cast<int>(contact.touch_state) << ":"
             << static_cast<int>(contact.touch_id) << ":"
-            << contact.point.x << ":" << contact.point.y;
+            << contact.point.get_x() << ":" << contact.point.get_y();
     }
     return oss.str();
 }
@@ -189,8 +189,8 @@ ENUM_UIBC_MESSAGE_TYPE UibcZoomEvent::get_message_type() const {
 
 std::string UibcZoomEvent::serialize_payload() const {
     std::ostringstream oss;
-    oss << "focus_x=" << focus.x << ";";
-    oss << "focus_y=" << focus.y << ";";
+    oss << "focus_x=" << focus.get_x() << ";";
+    oss << "focus_y=" << focus.get_y() << ";";
     oss << "integer_part=" << static_cast<int>(integer_part) << ";";
     oss << "fraction_part=" << static_cast<int>(fraction_part) << ";";
     return oss.str();
